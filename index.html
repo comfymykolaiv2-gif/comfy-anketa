@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Анкета">
+  <title>Анкета</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a2026'/%3E%3Cpath d='M20 14h16l10 10v26a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z' fill='%23ffffff'/%3E%3Cpath d='M25 36l5 5 10-11' fill='none' stroke='%232bbd16' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='16' r='5' fill='%23ff671f'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" id="appleTouchIcon" href="">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #2bbd16;
+      --green-dark: #219610;
+      --green-tint: #e7f6e5;
+      --green-text: #276721;
+      --orange: #ff671f;
+      --orange-tint: #fff7ed;
+      --dark: #1a2026;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #141b22;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a[href*="netlify.com"],
+    div[class*="netlify"],
+    iframe[src*="netlify"] {
+      display: none !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    /* Header */
+    .topbar {
+      width: 100%;
+      background: var(--dark);
+      color: #ffffff;
+      border-bottom: 3px solid var(--green);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 118px;
+      height: 28px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #f1f5f9;
+      white-space: nowrap;
+    }
+
+    .gear-btn {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #252d35;
+      color: #94a3b8;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .gear-btn.has-error {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    /* Main Card */
+    .wrap {
+      width: 100%;
+      max-width: 500px;
+      margin: 14px auto 0;
+      padding: 0 14px 120px;
+      flex: 1;
+    }
+
+    .form-card {
+      background: var(--card);
+      border-radius: 16px;
+      border-top: 4px solid var(--green);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      padding: 18px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    /* Service Selector */
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .srv-btn {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 11px 10px;
+      border-radius: 11px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .srv-btn.active {
+      background: var(--green-tint);
+      border-color: var(--green);
+      color: var(--green-text);
+      box-shadow: 0 0 0 2px rgba(43, 189, 22, 0.15);
+    }
+
+    .sub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .sub-btn {
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .sub-btn.active {
+      background: var(--dark);
+      border-color: var(--dark);
+      color: #ffffff;
+    }
+
+    /* Collapsed Service Summary Bar */
+    .service-summary {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--green-tint);
+      border: 1.5px solid var(--green);
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+
+    .service-summary.visible {
+      display: flex;
+    }
+
+    .service-summary-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green-text);
+      line-height: 1.3;
+    }
+
+    .btn-change-service {
+      flex-shrink: 0;
+      border: 1px solid var(--green);
+      background: #ffffff;
+      color: var(--green-text);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-change-service:active {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .divider {
+      height: 1px;
+      background: #e2e8f0;
+      margin: 2px 0;
+    }
+
+    /* Fields */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group.hidden {
+      display: none;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .field-opt {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .mob-input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      background: #ffffff;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .mob-input:-webkit-autofill,
+    .mob-input:-webkit-autofill:hover,
+    .mob-input:-webkit-autofill:focus {
+      -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+      -webkit-text-fill-color: var(--text) !important;
+    }
+
+    .mob-input:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(43, 189, 22, 0.16);
+    }
+
+    .mob-input.invalid {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .mob-input::placeholder {
+      color: #94a3b8;
+      font-weight: 400;
+    }
+
+    .error-msg {
+      display: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--danger);
+    }
+
+    .field-group.has-error .error-msg {
+      display: block;
+    }
+
+    .domain-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .domain-pill {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .domain-pill:active {
+      background: var(--green-tint);
+      border-color: var(--green);
+      color: var(--green-text);
+    }
+
+    .pin-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-pattern-open {
+      flex-shrink: 0;
+      padding: 0 14px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-pattern-open:active {
+      background: var(--orange-tint);
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    /* Receipt Upload */
+    .btn-upload-receipt {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1.5px dashed var(--green);
+      background: var(--green-tint);
+      color: var(--green-text);
+      border-radius: 11px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s;
+    }
+
+    .btn-upload-receipt:active {
+      background: #d3f0cf;
+    }
+
+    .receipt-preview-box {
+      display: none;
+      position: relative;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+      background: #f8fafc;
+      padding: 6px;
+    }
+
+    .receipt-preview-box.has-photo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .receipt-thumb {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .receipt-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .receipt-info-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green-text);
+    }
+
+    .receipt-info-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .btn-remove-receipt {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid #fecaca;
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: var(--green);
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(43, 189, 22, 0.3);
+      transition: background 0.15s, transform 0.1s;
+      margin-top: 4px;
+    }
+
+    .btn-submit:active {
+      transform: scale(0.99);
+      background: var(--green-dark);
+    }
+
+    .btn-submit:disabled {
+      background: #94a3b8;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    /* Success Screen */
+    .success-card {
+      display: none;
+      background: var(--card);
+      border-radius: 16px;
+      border-top: 4px solid var(--green);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      padding: 34px 20px;
+      text-align: center;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .success-card.active {
+      display: flex;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--green-tint);
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 700;
+    }
+
+    .success-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 22px;
+      text-transform: uppercase;
+      color: var(--dark);
+    }
+
+    .success-sub {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+      max-width: 320px;
+    }
+
+    .btn-next-client {
+      margin-top: 8px;
+      padding: 13px 22px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 16px;
+      border-top: 4px solid var(--green);
+      padding: 20px;
+      width: 100%;
+      max-width: 340px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .modal-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 19px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .modal-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* Drawable Pattern Grid */
+    .pattern-board {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      margin: 0 auto 10px;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      place-items: center;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .pattern-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .p-dot {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .p-dot::after {
+      content: '';
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      border: 2px solid #94a3b8;
+      transition: all 0.12s ease;
+    }
+
+    .p-dot.active::after {
+      width: 20px;
+      height: 20px;
+      background: var(--dark);
+      border-color: var(--dark);
+    }
+
+    .p-dot.is-start::after {
+      width: 22px;
+      height: 22px;
+      background: var(--green);
+      border-color: #ffffff;
+      box-shadow: 0 0 0 3px var(--green);
+    }
+
+    .p-dot.is-end::after {
+      width: 22px;
+      height: 22px;
+      background: var(--orange);
+      border-color: #ffffff;
+      box-shadow: 0 0 0 3px var(--orange);
+    }
+
+    .pattern-legend {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 4px;
+    }
+
+    .pattern-preview {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+      min-height: 20px;
+    }
+
+    .modal-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-sec {
+      flex: 1;
+      padding: 11px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-ok {
+      flex: 1;
+      padding: 11px;
+      border: none;
+      background: var(--green);
+      color: #ffffff;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--dark);
+      color: #ffffff;
+      border-left: 4px solid var(--green);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+    <symbol id="comfy-original-logo" viewBox="0 0 420 100">
+      <rect x="0" y="0" width="420" height="100" rx="50" fill="#43b02a"/>
+      <g fill="none" stroke="#ffffff" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 71 35 A 22 22 0 1 0 71 65"/>
+        <ellipse cx="114" cy="50" rx="20" ry="22"/>
+        <path d="M 155 72 L 155 28 L 180 57 L 205 28 L 205 72"/>
+        <path d="M 228 72 L 228 28 L 262 28 M 228 50 L 254 50"/>
+        <path d="M 284 28 L 305 53 L 326 28 M 305 53 L 305 72"/>
+      </g>
+      <circle cx="370" cy="50" r="25" fill="#ff671f"/>
+    </symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-logo" aria-label="COMFY"><use href="#comfy-original-logo"/></svg>
+      <div class="brand-title">Анкета клієнта</div>
+    </div>
+    <button class="gear-btn" id="openSettingsBtn" title="Налаштування синхронізації">⚙</button>
+  </header>
+
+  <main class="wrap">
+    <form class="form-card" id="clientForm" novalidate>
+      <div id="step1Container">
+        <div class="section-title">1. Оберіть пристрій та послугу</div>
+        <div id="serviceSelectorBody">
+          <div class="service-grid">
+            <button type="button" class="srv-btn active" data-cat="phone" onclick="selectCategory('phone')">Смартфон / Планшет</button>
+            <button type="button" class="srv-btn" data-cat="pc" onclick="selectCategory('pc')">Ноутбук / ПК</button>
+            <button type="button" class="srv-btn" data-cat="tv" onclick="selectCategory('tv')">SmartTV</button>
+            <button type="button" class="srv-btn" data-cat="ps5" onclick="selectCategory('ps5')">PlayStation 5</button>
+          </div>
+
+          <div class="sub-grid" id="subPhone">
+            <button type="button" class="sub-btn active" data-sub="transfer" onclick="selectSub('transfer')">Перенесення даних</button>
+            <button type="button" class="sub-btn" data-sub="new" onclick="selectSub('new')">Як новий</button>
+          </div>
+
+          <div class="sub-grid" id="subPc" style="display: none;">
+            <button type="button" class="sub-btn active" data-sub="win" onclick="selectSub('win')">Windows</button>
+            <button type="button" class="sub-btn" data-sub="winoffice" onclick="selectSub('winoffice')">Windows + Office</button>
+          </div>
+        </div>
+
+        <div class="service-summary" id="serviceSummary">
+          <span class="service-summary-text" id="serviceSummaryText">Смартфон: Перенесення даних</span>
+          <button type="button" class="btn-change-service" onclick="expandStep1()">Змінити</button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="section-title" id="step2Title">2. Ваші дані</div>
+
+      <div class="field-group" id="groupName">
+        <label class="field-label" for="inpName">Прізвище та ім'я</label>
+        <input type="text" class="mob-input" id="inpName" placeholder="Шевченко Тарас" autocomplete="name" autocapitalize="words">
+        <div class="error-msg">Введіть прізвище та ім'я</div>
+      </div>
+
+      <div class="field-group" id="groupDob">
+        <label class="field-label" for="inpDob">Дата народження</label>
+        <input type="text" inputmode="numeric" class="mob-input" id="inpDob" placeholder="ДД.ММ.РРРР" maxlength="10">
+        <div class="error-msg">Введіть дату народження (напр. 15.05.1995)</div>
+      </div>
+
+      <div class="field-group" id="groupEmail">
+        <label class="field-label" for="inpEmail">Email</label>
+        <input type="email" inputmode="email" class="mob-input" id="inpEmail" placeholder="name@gmail.com" autocomplete="email" autocapitalize="none">
+        <div class="domain-pills">
+          <button type="button" class="domain-pill" onclick="appendDomain('@gmail.com')">@gmail.com</button>
+          <button type="button" class="domain-pill" onclick="appendDomain('@ukr.net')">@ukr.net</button>
+          <button type="button" class="domain-pill" onclick="appendDomain('@icloud.com')">@icloud.com</button>
+        </div>
+        <div class="error-msg">Введіть коректний Email</div>
+      </div>
+
+      <div class="field-group" id="groupPhone">
+        <label class="field-label" for="inpPhone">Мобільний телефон</label>
+        <input type="tel" inputmode="tel" class="mob-input" id="inpPhone" placeholder="+38 (0__) ___-__-__" autocomplete="tel">
+        <div class="error-msg">Введіть повний номер телефону (10 цифр)</div>
+      </div>
+
+      <div class="field-group" id="groupPin">
+        <label class="field-label" for="inpPin">Пароль / PIN-код / Графічний ключ</label>
+        <div class="pin-row">
+          <input type="text" class="mob-input" id="inpPin" placeholder="Пароль або PIN-код">
+          <button type="button" class="btn-pattern-open" onclick="openPatternModal()">⠿ Намалювати</button>
+        </div>
+        <div class="error-msg">Введіть пароль, PIN-код або намалюйте ключ</div>
+      </div>
+
+      <div class="field-group" id="groupReceipt">
+        <label class="field-label">Фото чека <span class="field-opt">з ключем активації</span></label>
+        <input type="file" id="inpReceipt" accept="image/*" style="display: none;">
+        <button type="button" class="btn-upload-receipt" id="btnUploadReceipt" onclick="document.getElementById('inpReceipt').click()">
+          📷 Додати фото чека
+        </button>
+        <div class="receipt-preview-box" id="receiptPreviewBox">
+          <img id="receiptThumb" class="receipt-thumb" src="" alt="Чек">
+          <div class="receipt-info">
+            <div class="receipt-info-title">Фото чека прикріплено</div>
+            <div class="receipt-info-sub" id="receiptSizeInfo">Готово до відправки</div>
+          </div>
+          <button type="button" class="btn-remove-receipt" onclick="removeReceiptPhoto()" title="Видалити фото">✕</button>
+        </div>
+      </div>
+
+      <div class="field-group" id="groupNotes">
+        <label class="field-label" for="inpNotes">Примітки <span class="field-opt">за потреби</span></label>
+        <input type="text" class="mob-input" id="inpNotes" placeholder="Побажання щодо налаштування">
+      </div>
+
+      <button type="submit" class="btn-submit" id="submitBtn">Відправити дані</button>
+    </form>
+
+    <div class="success-card" id="successCard">
+      <div class="success-icon">✓</div>
+      <div class="success-title">Дякуємо! Дані збережено</div>
+      <div class="success-sub">Ваші дані успішно передано ІТ спеціалісту. Можете повернути смартфон співробітнику.</div>
+      <button type="button" class="btn-next-client" onclick="resetFormForNext()">Наступний клієнт</button>
+    </div>
+  </main>
+
+  <!-- Drawable 3x3 Pattern Modal -->
+  <div class="modal-backdrop" id="patternModal">
+    <div class="modal-box">
+      <div class="modal-title">Графічний ключ</div>
+      <div class="modal-sub">Проведіть пальцем по точках</div>
+      <div class="pattern-board" id="patternBoard">
+        <svg class="pattern-svg" id="patternSvg" viewBox="0 0 240 240"></svg>
+        <div class="p-dot" data-num="1"></div>
+        <div class="p-dot" data-num="2"></div>
+        <div class="p-dot" data-num="3"></div>
+        <div class="p-dot" data-num="4"></div>
+        <div class="p-dot" data-num="5"></div>
+        <div class="p-dot" data-num="6"></div>
+        <div class="p-dot" data-num="7"></div>
+        <div class="p-dot" data-num="8"></div>
+        <div class="p-dot" data-num="9"></div>
+      </div>
+      <div class="pattern-legend">
+        <span><span class="legend-dot" style="background: var(--green);"></span>Початок</span>
+        <span><span class="legend-dot" style="background: var(--orange);"></span>Кінець</span>
+      </div>
+      <div class="pattern-preview" id="patternPreview">Проведіть пальцем...</div>
+      <div class="modal-btns">
+        <button type="button" class="btn-sec" onclick="resetPattern()">Скинути</button>
+        <button type="button" class="btn-sec" onclick="closePatternModal()">Скасувати</button>
+        <button type="button" class="btn-ok" onclick="savePattern()">Готово</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-box" style="text-align: left; max-width: 400px;">
+      <div class="modal-title">Синхронізація (для персоналу)</div>
+      <div class="modal-sub">Вставте той самий URL веб-додатку Google Apps Script, що і на ПК.</div>
+      <input type="url" class="mob-input" id="syncUrlInput" placeholder="https://script.google.com/macros/s/.../exec" style="margin-bottom: 14px;">
+      <div class="modal-btns">
+        <button type="button" class="btn-sec" onclick="closeSettings()">Закрити</button>
+        <button type="button" class="btn-ok" onclick="saveSettings()">Зберегти</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* Генерація PNG іконки (Варіант 4: темний фон + документ з галочкою) для iOS */
+    (function generateAppIcon() {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 180;
+        c.height = 180;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#1a2026';
+        ctx.fillRect(0, 0, 180, 180);
+        ctx.fillStyle = '#2bbd16';
+        ctx.fillRect(0, 0, 180, 10);
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.roundRect(44, 34, 92, 114, 14);
+        ctx.fill();
+        ctx.fillStyle = '#cbd5e1';
+        ctx.beginPath();
+        ctx.roundRect(58, 54, 46, 8, 4);
+        ctx.roundRect(58, 70, 64, 8, 4);
+        ctx.fill();
+        ctx.strokeStyle = '#2bbd16';
+        ctx.lineWidth = 11;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(64, 106);
+        ctx.lineTo(82, 124);
+        ctx.lineTo(118, 88);
+        ctx.stroke();
+        ctx.fillStyle = '#ff671f';
+        ctx.beginPath();
+        ctx.arc(134, 42, 12, 0, Math.PI * 2);
+        ctx.fill();
+        const link = document.getElementById('appleTouchIcon');
+        if (link) link.href = c.toDataURL('image/png');
+      } catch (e) {}
+    })();
+
+    const SYNC_URL_KEY = 'comfy_setup_gas_url';
+    let syncUrl = localStorage.getItem(SYNC_URL_KEY) || '';
+    let currentCat = 'phone';
+    let currentSub = { phone: 'transfer', pc: 'win' };
+    let receiptDataUrl = '';
+
+    const SERVICE_CONFIG = {
+      'phone:transfer': { label: 'Смартфон: Перенесення даних', fields: ['pin', 'phone'] },
+      'phone:new':      { label: 'Смартфон: Як новий',          fields: ['name', 'phone', 'notes'] },
+      'pc:win':         { label: 'ПК/Ноутбук: Windows',         fields: ['phone', 'receipt', 'notes'] },
+      'pc:winoffice':   { label: 'ПК/Ноутбук: Windows+Office',  fields: ['name', 'dob', 'email', 'phone', 'receipt', 'notes'] },
+      'tv':             { label: 'SmartTV',                     fields: ['phone', 'receipt'] },
+      'ps5':            { label: 'PlayStation 5',               fields: ['name', 'dob', 'email', 'phone'] }
+    };
+
+    const urlParam = new URLSearchParams(window.location.search).get('url');
+    if (urlParam && urlParam.startsWith('https://script.google.com')) {
+      syncUrl = urlParam.trim();
+      localStorage.setItem(SYNC_URL_KEY, syncUrl);
+    }
+
+    function getActiveKey() {
+      if (currentCat === 'phone') return `phone:${currentSub.phone}`;
+      if (currentCat === 'pc') return `pc:${currentSub.pc}`;
+      return currentCat;
+    }
+
+    function collapseStep1AndScroll() {
+      const cfg = SERVICE_CONFIG[getActiveKey()];
+      document.getElementById('serviceSummaryText').textContent = cfg.label;
+      document.getElementById('serviceSelectorBody').style.display = 'none';
+      document.getElementById('serviceSummary').classList.add('visible');
+
+      const step2 = document.getElementById('step2Title');
+      if (step2) {
+        step2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function expandStep1() {
+      document.getElementById('serviceSummary').classList.remove('visible');
+      document.getElementById('serviceSelectorBody').style.display = 'block';
+    }
+
+    function selectCategory(cat) {
+      currentCat = cat;
+      document.querySelectorAll('.srv-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+      document.getElementById('subPhone').style.display = cat === 'phone' ? 'grid' : 'none';
+      document.getElementById('subPc').style.display = cat === 'pc' ? 'grid' : 'none';
+      applyFieldVisibility();
+
+      // Якщо підкатегорій немає (SmartTV або PS5) — одразу згортаємо крок 1
+      if (cat === 'tv' || cat === 'ps5') {
+        collapseStep1AndScroll();
+      }
+    }
+
+    function selectSub(sub) {
+      currentSub[currentCat] = sub;
+      const containerId = currentCat === 'phone' ? 'subPhone' : 'subPc';
+      document.querySelectorAll(`#${containerId} .sub-btn`).forEach(b => {
+        b.classList.toggle('active', b.dataset.sub === sub);
+      });
+      applyFieldVisibility();
+      collapseStep1AndScroll();
+    }
+
+    function applyFieldVisibility() {
+      const cfg = SERVICE_CONFIG[getActiveKey()];
+      const map = {
+        name: 'groupName',
+        dob: 'groupDob',
+        email: 'groupEmail',
+        phone: 'groupPhone',
+        pin: 'groupPin',
+        receipt: 'groupReceipt',
+        notes: 'groupNotes'
+      };
+      Object.entries(map).forEach(([key, groupId]) => {
+        const el = document.getElementById(groupId);
+        el.classList.toggle('hidden', !cfg.fields.includes(key));
+        el.classList.remove('has-error');
+      });
+      ['inpName', 'inpDob', 'inpEmail', 'inpPhone', 'inpPin'].forEach(id => {
+        document.getElementById(id).classList.remove('invalid');
+      });
+    }
+
+    function updateGearIndicator() {
+      document.getElementById('openSettingsBtn').classList.toggle('has-error', !syncUrl);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    /* Стиснення фото чека для Google Sheets */
+    function compressReceiptImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const maxDim = 900;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+
+            let quality = 0.65;
+            let dataUrl = canvas.toDataURL('image/jpeg', quality);
+            while (dataUrl.length > 44000 && quality > 0.25) {
+              quality -= 0.1;
+              dataUrl = canvas.toDataURL('image/jpeg', quality);
+            }
+            resolve(dataUrl);
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('inpReceipt').addEventListener('change', async e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        showToast('Обробка фото...');
+        receiptDataUrl = await compressReceiptImage(file);
+        document.getElementById('receiptThumb').src = receiptDataUrl;
+        document.getElementById('receiptSizeInfo').textContent = `Стиснено (~${Math.round(receiptDataUrl.length / 1024)} КБ)`;
+        document.getElementById('receiptPreviewBox').classList.add('has-photo');
+        document.getElementById('btnUploadReceipt').style.display = 'none';
+      } catch (err) {
+        showToast('Не вдалося обробити фото');
+      }
+    });
+
+    function removeReceiptPhoto() {
+      receiptDataUrl = '';
+      document.getElementById('inpReceipt').value = '';
+      document.getElementById('receiptThumb').src = '';
+      document.getElementById('receiptPreviewBox').classList.remove('has-photo');
+      document.getElementById('btnUploadReceipt').style.display = 'flex';
+    }
+
+    /* Formatting & Validation */
+    function formatDob(val) {
+      const d = val.replace(/\D/g, '').slice(0, 8);
+      if (d.length <= 2) return d;
+      if (d.length <= 4) return `${d.slice(0, 2)}.${d.slice(2)}`;
+      return `${d.slice(0, 2)}.${d.slice(2, 4)}.${d.slice(4)}`;
+    }
+
+    function isValidDob(val) {
+      if (!val) return false;
+      const m = val.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+      if (!m) return false;
+      const day = Number(m[1]), month = Number(m[2]), year = Number(m[3]);
+      return day >= 1 && day <= 31 && month >= 1 && month <= 12 && year >= 1920 && year <= 2026;
+    }
+
+    function formatPhone(val) {
+      let digits = val.replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('380')) digits = digits.slice(0, 12);
+      else if (digits.startsWith('0')) digits = '38' + digits.slice(0, 10);
+      else if (digits.startsWith('80')) digits = '3' + digits.slice(0, 11);
+      else digits = '380' + digits.slice(0, 9);
+
+      const p1 = digits.slice(2, 5);
+      const p2 = digits.slice(5, 8);
+      const p3 = digits.slice(8, 10);
+      const p4 = digits.slice(10, 12);
+      let res = '+38';
+      if (p1) res += ` (${p1}`;
+      if (p1.length === 3) res += ')';
+      if (p2) res += ` ${p2}`;
+      if (p3) res += `-${p3}`;
+      if (p4) res += `-${p4}`;
+      return res;
+    }
+
+    function isValidPhone(val) {
+      return Boolean(val) && val.replace(/\D/g, '').length === 12;
+    }
+
+    function isValidEmail(val) {
+      return Boolean(val) && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+    }
+
+    function appendDomain(domain) {
+      const el = document.getElementById('inpEmail');
+      let v = el.value.trim();
+      if (!v) return;
+      if (v.includes('@')) v = v.split('@')[0];
+      el.value = v + domain;
+      clearFieldError('groupEmail', 'inpEmail');
+    }
+
+    function setFieldError(groupId, inputId, hasErr) {
+      document.getElementById(groupId).classList.toggle('has-error', hasErr);
+      document.getElementById(inputId).classList.toggle('invalid', hasErr);
+      return !hasErr;
+    }
+
+    function clearFieldError(groupId, inputId) {
+      setFieldError(groupId, inputId, false);
+    }
+
+    document.getElementById('inpName').addEventListener('input', e => {
+      clearFieldError('groupName', 'inpName');
+      const pos = e.target.selectionStart;
+      e.target.value = e.target.value.replace(/(^|\s)([а-яіїєґa-z])/g, (m, sp, ch) => sp + ch.toUpperCase());
+      e.target.setSelectionRange(pos, pos);
+    });
+
+    document.getElementById('inpDob').addEventListener('input', e => {
+      e.target.value = formatDob(e.target.value);
+      clearFieldError('groupDob', 'inpDob');
+    });
+
+    document.getElementById('inpPhone').addEventListener('input', e => {
+      e.target.value = formatPhone(e.target.value);
+      clearFieldError('groupPhone', 'inpPhone');
+    });
+
+    document.getElementById('inpEmail').addEventListener('input', () => clearFieldError('groupEmail', 'inpEmail'));
+    document.getElementById('inpPin').addEventListener('input', () => clearFieldError('groupPin', 'inpPin'));
+
+    /* Drawable Pattern Logic */
+    let patternSequence = [];
+    let isDrawing = false;
+    let pointerPos = null;
+
+    function openPatternModal() {
+      patternSequence = [];
+      isDrawing = false;
+      pointerPos = null;
+      const existing = document.getElementById('inpPin').value || '';
+      const match = existing.match(/Ключ:\s*([1-9-]+)/);
+      if (match) {
+        patternSequence = match[1].split('-').map(Number).filter(n => n >= 1 && n <= 9);
+      }
+      renderPatternBoard();
+      document.getElementById('patternModal').classList.add('open');
+    }
+
+    function closePatternModal() {
+      isDrawing = false;
+      pointerPos = null;
+      document.getElementById('patternModal').classList.remove('open');
+    }
+
+    function resetPattern() {
+      patternSequence = [];
+      pointerPos = null;
+      renderPatternBoard();
+    }
+
+    function savePattern() {
+      document.getElementById('inpPin').value = patternSequence.length
+        ? `Ключ: ${patternSequence.join('-')}`
+        : '';
+      clearFieldError('groupPin', 'inpPin');
+      closePatternModal();
+    }
+
+    function getDotCoords(n) {
+      return {
+        x: 40 + ((n - 1) % 3) * 80,
+        y: 40 + Math.floor((n - 1) / 3) * 80
+      };
+    }
+
+    function hitTestDot(clientX, clientY) {
+      const board = document.getElementById('patternBoard');
+      const rect = board.getBoundingClientRect();
+      const x = ((clientX - rect.left) / rect.width) * 240;
+      const y = ((clientY - rect.top) / rect.height) * 240;
+      pointerPos = { x, y };
+
+      for (let n = 1; n <= 9; n++) {
+        const c = getDotCoords(n);
+        const dist = Math.hypot(x - c.x, y - c.y);
+        if (dist <= 26 && !patternSequence.includes(n)) {
+          patternSequence.push(n);
+        }
+      }
+      renderPatternBoard();
+    }
+
+    function renderPatternBoard() {
+      const startNum = patternSequence[0];
+      const endNum = patternSequence.length > 1 ? patternSequence[patternSequence.length - 1] : null;
+
+      document.querySelectorAll('.p-dot').forEach(dot => {
+        const num = Number(dot.dataset.num);
+        dot.classList.toggle('active', patternSequence.includes(num));
+        dot.classList.toggle('is-start', num === startNum);
+        dot.classList.toggle('is-end', num === endNum);
+      });
+
+      document.getElementById('patternPreview').textContent = patternSequence.length
+        ? `Ключ: ${patternSequence.join('-')}`
+        : 'Проведіть пальцем...';
+
+      const svg = document.getElementById('patternSvg');
+      svg.innerHTML = '';
+
+      if (patternSequence.length > 0) {
+        for (let i = 0; i < patternSequence.length - 1; i++) {
+          const p1 = getDotCoords(patternSequence[i]);
+          const p2 = getDotCoords(patternSequence[i + 1]);
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', p1.x);
+          line.setAttribute('y1', p1.y);
+          line.setAttribute('x2', p2.x);
+          line.setAttribute('y2', p2.y);
+          line.setAttribute('stroke', '#1a2026');
+          line.setAttribute('stroke-width', '5');
+          line.setAttribute('stroke-linecap', 'round');
+          svg.appendChild(line);
+
+          const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x) * (180 / Math.PI);
+          const mx = p1.x + (p2.x - p1.x) * 0.55;
+          const my = p1.y + (p2.y - p1.y) * 0.55;
+          const arrow = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+          arrow.setAttribute('points', '7,0 -5,-5 -3,0 -5,5');
+          arrow.setAttribute('fill', '#2bbd16');
+          arrow.setAttribute('transform', `translate(${mx}, ${my}) rotate(${angle})`);
+          svg.appendChild(arrow);
+        }
+
+        if (isDrawing && pointerPos) {
+          const last = getDotCoords(patternSequence[patternSequence.length - 1]);
+          const dragLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          dragLine.setAttribute('x1', last.x);
+          dragLine.setAttribute('y1', last.y);
+          dragLine.setAttribute('x2', pointerPos.x);
+          dragLine.setAttribute('y2', pointerPos.y);
+          dragLine.setAttribute('stroke', '#2bbd16');
+          dragLine.setAttribute('stroke-width', '4');
+          dragLine.setAttribute('stroke-linecap', 'round');
+          svg.appendChild(dragLine);
+        }
+      }
+    }
+
+    const patternBoard = document.getElementById('patternBoard');
+    patternBoard.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      patternSequence = [];
+      isDrawing = true;
+      patternBoard.setPointerCapture(e.pointerId);
+      hitTestDot(e.clientX, e.clientY);
+    });
+    patternBoard.addEventListener('pointermove', e => {
+      if (!isDrawing) return;
+      e.preventDefault();
+      hitTestDot(e.clientX, e.clientY);
+    });
+    const stopDrawing = () => {
+      if (!isDrawing) return;
+      isDrawing = false;
+      pointerPos = null;
+      renderPatternBoard();
+    };
+    patternBoard.addEventListener('pointerup', stopDrawing);
+    patternBoard.addEventListener('pointercancel', stopDrawing);
+
+    /* Settings */
+    document.getElementById('openSettingsBtn').addEventListener('click', () => {
+      document.getElementById('syncUrlInput').value = syncUrl;
+      document.getElementById('settingsModal').classList.add('open');
+    });
+
+    function closeSettings() {
+      document.getElementById('settingsModal').classList.remove('open');
+    }
+
+    function saveSettings() {
+      syncUrl = document.getElementById('syncUrlInput').value.trim();
+      localStorage.setItem(SYNC_URL_KEY, syncUrl);
+      updateGearIndicator();
+      closeSettings();
+      showToast(syncUrl ? 'Синхронізацію збережено' : 'URL видалено');
+    }
+
+    /* Submit to Google Apps Script */
+    document.getElementById('clientForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const cfg = SERVICE_CONFIG[getActiveKey()];
+      const req = cfg.fields;
+
+      const name = document.getElementById('inpName').value.trim();
+      const dob = document.getElementById('inpDob').value.trim();
+      const email = document.getElementById('inpEmail').value.trim();
+      const phone = document.getElementById('inpPhone').value.trim();
+      const pin = document.getElementById('inpPin').value.trim();
+      const rawNotes = document.getElementById('inpNotes').value.trim();
+
+      let valid = true;
+      if (req.includes('name')) valid = setFieldError('groupName', 'inpName', name.length < 2) && valid;
+      if (req.includes('dob')) valid = setFieldError('groupDob', 'inpDob', !isValidDob(dob)) && valid;
+      if (req.includes('email')) valid = setFieldError('groupEmail', 'inpEmail', !isValidEmail(email)) && valid;
+      if (req.includes('phone')) valid = setFieldError('groupPhone', 'inpPhone', !isValidPhone(phone)) && valid;
+      if (req.includes('pin')) valid = setFieldError('groupPin', 'inpPin', pin.length < 1) && valid;
+
+      if (!valid) {
+        showToast('Перевірте виділені поля');
+        return;
+      }
+
+      if (!syncUrl) {
+        showToast('Спочатку вкажіть URL синхронізації (⚙)');
+        document.getElementById('openSettingsBtn').click();
+        return;
+      }
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Відправка...';
+
+      try {
+        const sep = syncUrl.includes('?') ? '&' : '?';
+        const getRes = await fetch(`${syncUrl}${sep}t=${Date.now()}`, { cache: 'no-store' });
+        if (!getRes.ok) throw new Error('GET failed');
+        let remote = await getRes.json();
+
+        if (!remote || !Array.isArray(remote.rows)) {
+          remote = { rows: [], history: [], updatedAt: 0 };
+        }
+
+        const hasPhoto = req.includes('receipt') && receiptDataUrl;
+        const noteText = req.includes('notes') && rawNotes
+          ? `[${cfg.label}] ${rawNotes}${hasPhoto ? ' [Чек]' : ''}`
+          : `[${cfg.label}]${hasPhoto ? ' [Чек]' : ''}`;
+
+        const newRow = {
+          name: req.includes('name') ? name : '',
+          dob: req.includes('dob') ? dob : '',
+          phone: req.includes('phone') ? phone : '',
+          email: req.includes('email') ? email : '',
+          pin: req.includes('pin') ? pin : '',
+          notes: noteText,
+          receiptPhoto: hasPhoto ? receiptDataUrl : ''
+        };
+
+        const emptyIdx = remote.rows.findIndex(
+          r => !r.name && !r.dob && !r.phone && !r.email && !r.pin && !r.notes && !r.receiptPhoto
+        );
+
+        if (emptyIdx !== -1) {
+          remote.rows[emptyIdx] = newRow;
+        } else {
+          remote.rows.push(newRow);
+        }
+        remote.updatedAt = Date.now();
+
+        const postRes = await fetch(syncUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(remote)
+        });
+        if (!postRes.ok) throw new Error('POST failed');
+        const postJson = await postRes.json();
+        if (postJson && postJson.ok === false) throw new Error('Script error');
+
+        document.getElementById('clientForm').style.display = 'none';
+        document.getElementById('successCard').classList.add('active');
+      } catch (err) {
+        showToast('Помилка зв’язку. Спробуйте ще раз');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Відправити дані';
+      }
+    });
+
+    function resetFormForNext() {
+      document.getElementById('clientForm').reset();
+      removeReceiptPhoto();
+      expandStep1();
+      applyFieldVisibility();
+      document.getElementById('successCard').classList.remove('active');
+      document.getElementById('clientForm').style.display = 'flex';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    applyFieldVisibility();
+    updateGearIndicator();
+  </script>
+</body>
+</html>
